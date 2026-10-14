@@ -1,0 +1,742 @@
+{
+  "aura-secret/au-4": {
+    "src": "/videos/aura-secret/4-EdukasiOutdor.mp4",
+    "seconds": 36
+  },
+  "aura-secret/au-5": {
+    "src": "/videos/aura-secret/5-EdukasiOutdor.mp4",
+    "seconds": 37
+  },
+  "aura-secret/au-6": {
+    "src": "/videos/promo-diskon-akhir-bulan/6_DiskonAkhirBulan.mp4",
+    "seconds": 38
+  },
+  "aura-secret/au-3": {
+    "src": "/videos/edukasi/3_EdukasiAwal.mp4",
+    "seconds": 30
+  },
+  "aura-secret/au-2": {
+    "src": "/videos/edukasi/2_EdukasiAwal.mp4",
+    "seconds": 27
+  },
+  "aura-secret/au-1": {
+    "src": "/videos/edukasi/1_EdukasiAwal.mp4",
+    "seconds": 33
+  },
+  "aura-secret/au-10": {
+    "src": "/videos/edu-money-magnet/10_Edukasi_MoneyMagnet.mp4",
+    "seconds": 29
+  },
+  "aura-secret/au-12": {
+    "src": "/videos/edu-money-magnet/12_Edukasi_MoneyMagnet.mp4",
+    "seconds": 29
+  },
+  "aura-secret/au-11": {
+    "src": "/videos/aura-secret/11.mp4",
+    "seconds": 44
+  },
+  "aura-secret/au-9": {
+    "src": "/videos/edu-money-magnet/9_Edukasi_MoneyMagnet.mp4",
+    "seconds": 47
+  },
+  "aura-secret/au-8": {
+    "src": "/videos/promo-diskon-akhir-bulan/8_DiskonAkhirBulan.mp4",
+    "seconds": 29
+  },
+  "aura-secret/au-7": {
+    "src": "/videos/promo-diskon-akhir-bulan/7_DiskonAkhirBulan.mp4",
+    "seconds": 23
+  },
+  "aura-secret/au-18": {
+    "src": "/videos/guncang-10-10-talent-luar/18_Pomo_10.10_Rara.mp4",
+    "seconds": 26
+  },
+  "aura-secret/au-16": {
+    "src": "/videos/guncang-10-10-talent-luar/16_Pomo_10.10_Rara.mp4",
+    "seconds": 21
+  },
+  "aura-secret/au-15": {
+    "src": "/videos/guncang-10-10-talent-luar/15_Promo10_10.mp4",
+    "seconds": 27
+  },
+  "aura-secret/au-14": {
+    "src": "/videos/guncang-10-10-talent-luar/14_Promo10_10.mp4",
+    "seconds": 31
+  },
+  "aura-secret/au-17": {
+    "src": "/videos/guncang-10-10-talent-luar/17_Pomo_10.10_Rara.mp4",
+    "seconds": 32
+  },
+  "aura-secret/au-13": {
+    "src": "/videos/guncang-10-10-talent-luar/13_Promo10_10.mp4",
+    "seconds": 17
+  },
+  "aura-secret/au-21": {
+    "src": "/videos/guncang-10-10-talent-luar/21_Promo_10.10.mp4",
+    "seconds": 27
+  },
+  "aura-secret/au-22": {
+    "src": "/videos/outdor-testimoni/22-Testimoni_Outdor.mp4",
+    "seconds": 37
+  },
+  "aura-secret/au-23": {
+    "src": "/videos/outdor-testimoni/23-Testimoni_Outdor.mp4",
+    "seconds": 37
+  },
+  "aura-secret/au-20": {
+    "src": "/videos/guncang-10-10-talent-luar/20_Promo_10.10.mp4",
+    "seconds": 32
+  },
+  "aura-secret/au-24": {
+    "src": "/videos/outdor-testimoni/24-Testimoni_Outdor.mp4",
+    "seconds": 29
+  },
+  "aura-secret/au-19": {
+    "src": "/videos/guncang-10-10-talent-luar/19_Promo_10.10.mp4",
+    "seconds": 25
+  },
+  "aura-secret/au-25": {
+    "src": "/videos/edukasi-talent-luar/25-EDUKASI_Rara.mp4",
+    "seconds": 93
+  },
+  "aura-secret/au-29": {
+    "src": "/videos/edukasi-talent-luar/29-EDUKASI_Rara.mp4",
+    "seconds": 81
+  },
+  "aura-secret/au-27": {
+    "src": "/videos/edukasi-talent-luar/27-EDUKASI_Rara.mp4",
+    "seconds": 55
+  },
+  "aura-secret/au-26": {
+    "src": "/videos/edukasi-talent-luar/26-EDUKASI_Rara.mp4",
+    "seconds": 77
+  },
+  "aura-secret/au-28": {
+    "src": "/videos/edukasi-talent-luar/28-EDUKASI_Rara.mp4",
+    "seconds": 72
+  },
+  "aura-secret/au-30": {
+    "src": "/videos/edukasi-talent-luar/30-EDUKASI_Rara.mp4",
+    "seconds": 95
+  },
+  "aura-secret/au-35": {
+    "src": "/videos/aura-secret/35-Testimoni.mp4",
+    "seconds": 24
+  },
+  "aura-secret/au-34": {
+    "src": "/videos/aura-secret/34.mp4",
+    "seconds": 43
+  },
+  "aura-secret/au-33": {
+    "src": "/videos/payday-oktober-rara/33-PAYDAY_Rara.mp4",
+    "seconds": 26
+  },
+  "aura-secret/au-36": {
+    "src": "/videos/aura-secret/36.mp4",
+    "seconds": 41
+  },
+  "aura-secret/au-31": {
+    "src": "/videos/payday-oktober-rara/31-PAYDAY_Rara.mp4",
+    "seconds": 22
+  },
+  "aura-secret/au-32": {
+    "src": "/videos/payday-oktober-rara/32-PAYDAY_Rara.mp4",
+    "seconds": 25
+  },
+  "aura-secret/au-41": {
+    "src": "/videos/guncang-11-11/41-GUNCANG_11.11.mp4",
+    "seconds": 20
+  },
+  "aura-secret/au-39": {
+    "src": "/videos/guncang-11-11/39-GUNCANG_11.11_Rara.mp4",
+    "seconds": 27
+  },
+  "aura-secret/au-38": {
+    "src": "/videos/guncang-11-11/38-GUNCANG_11.11_Rara.mp4",
+    "seconds": 33
+  },
+  "aura-secret/au-40": {
+    "src": "/videos/guncang-11-11/40-GUNCANG_11.11.mp4",
+    "seconds": 29
+  },
+  "aura-secret/au-37": {
+    "src": "/videos/guncang-11-11/37-GUNCANG_11.11_Rara.mp4",
+    "seconds": 30
+  },
+  "aura-secret/au-42": {
+    "src": "/videos/guncang-11-11/42-GUNCANG_11.11.mp4",
+    "seconds": 19
+  },
+  "aura-secret/au-48": {
+    "src": "/videos/guncang-11-11/48-GUNCANG_11.11.mp4",
+    "seconds": 23
+  },
+  "aura-secret/au-43": {
+    "src": "/videos/guncang-11-11/43-GUNCANG_11.11.mp4",
+    "seconds": 24
+  },
+  "aura-secret/au-47": {
+    "src": "/videos/guncang-11-11/47-GUNCANG_11.11.mp4",
+    "seconds": 20
+  },
+  "aura-secret/au-46": {
+    "src": "/videos/guncang-11-11/46-GUNCANG_11.11.mp4",
+    "seconds": 23
+  },
+  "aura-secret/au-44": {
+    "src": "/videos/guncang-11-11/44-GUNCANG_11.11.mp4",
+    "seconds": 17
+  },
+  "aura-secret/au-45": {
+    "src": "/videos/guncang-11-11/45-GUNCANG_11.11.mp4",
+    "seconds": 24
+  },
+  "aura-secret/au-52": {
+    "src": "/videos/diskon-akhir-bulan/52-DiskonAkhirBulan.mp4",
+    "seconds": 24
+  },
+  "aura-secret/au-53": {
+    "src": "/videos/gajian-sale-november-2025/53-Gajian_Sale.mp4",
+    "seconds": 34
+  },
+  "aura-secret/au-50": {
+    "src": "/videos/diskon-akhir-bulan/50-DiskonAkhirBulan.mp4",
+    "seconds": 22
+  },
+  "aura-secret/au-51": {
+    "src": "/videos/diskon-akhir-bulan/51-DiskonAkhirBulan.mp4",
+    "seconds": 14
+  },
+  "aura-secret/au-54": {
+    "src": "/videos/gajian-sale-november-2025/54-Gajian_Sale.mp4",
+    "seconds": 25
+  },
+  "aura-secret/au-49": {
+    "src": "/videos/aura-secret/49.mp4",
+    "seconds": 23
+  },
+  "aura-secret/au-59": {
+    "src": "/videos/gajian-sale-november-2025/59-GajianSale.mp4",
+    "seconds": 20
+  },
+  "aura-secret/au-58": {
+    "src": "/videos/gajian-sale-november-2025/58-GajianSale.mp4",
+    "seconds": 36
+  },
+  "aura-secret/au-57": {
+    "src": "/videos/gajian-sale-november-2025/57-GajianSale.mp4",
+    "seconds": 25
+  },
+  "aura-secret/au-56": {
+    "src": "/videos/gajian-sale-november-2025/56-GajianSale.mp4",
+    "seconds": 26
+  },
+  "aura-secret/au-55": {
+    "src": "/videos/gajian-sale-november-2025/55-Gajian_Sale.mp4",
+    "seconds": 27
+  },
+  "aura-secret/au-60": {
+    "src": "/videos/gajian-sale-november-2025/60-GajianSale.mp4",
+    "seconds": 19
+  },
+  "aura-secret/au-66": {
+    "src": "/videos/aura-secret/66-B-Rool_Produk(Wining).mp4",
+    "seconds": 14
+  },
+  "aura-secret/au-65": {
+    "src": "/videos/aura-secret/65-B-Rool_Produk(Wining).mp4",
+    "seconds": 17
+  },
+  "aura-secret/au-63": {
+    "src": "/videos/guncang-10-10/63-Guncang_10.10.mp4",
+    "seconds": 39
+  },
+  "aura-secret/au-61": {
+    "src": "/videos/guncang-10-10/61-Guncang_10.10.mp4",
+    "seconds": 32
+  },
+  "aura-secret/au-64": {
+    "src": "/videos/aura-secret/64-B-Rool_Produk(Wining).mp4",
+    "seconds": 26
+  },
+  "aura-secret/au-62": {
+    "src": "/videos/guncang-10-10/62-Guncang_10.10.mp4",
+    "seconds": 32
+  },
+  "aura-secret/au-71": {
+    "src": "/videos/aura-secret/71-B-Rool_Produk(Wining).mp4",
+    "seconds": 19
+  },
+  "aura-secret/au-70": {
+    "src": "/videos/aura-secret/70-B-Rool_Produk(Wining).mp4",
+    "seconds": 26
+  },
+  "aura-secret/au-72": {
+    "src": "/videos/aura-secret/72-B-Rool_Produk(Wining).mp4",
+    "seconds": 22
+  },
+  "aura-secret/au-69": {
+    "src": "/videos/aura-secret/69-B-Rool_Produk(Wining).mp4",
+    "seconds": 32
+  },
+  "aura-secret/au-68": {
+    "src": "/videos/aura-secret/68-B-Rool_Produk(Wining).mp4",
+    "seconds": 20
+  },
+  "aura-secret/au-67": {
+    "src": "/videos/aura-secret/67-B-Rool_Produk(Wining).mp4",
+    "seconds": 23
+  },
+  "aura-secret/au-77": {
+    "src": "/videos/aura-secret/77-B-Rool_Produk(Wining).mp4",
+    "seconds": 17
+  },
+  "aura-secret/au-76": {
+    "src": "/videos/aura-secret/76-B-Rool_Produk(Wining).mp4",
+    "seconds": 18
+  },
+  "aura-secret/au-78": {
+    "src": "/videos/aura-secret/78-ClipOwner.mp4",
+    "seconds": 21
+  },
+  "aura-secret/au-75": {
+    "src": "/videos/aura-secret/75-B-Rool_Produk(Wining).mp4",
+    "seconds": 31
+  },
+  "aura-secret/au-73": {
+    "src": "/videos/aura-secret/73-B-Rool_Produk(Wining).mp4",
+    "seconds": 23
+  },
+  "aura-secret/au-74": {
+    "src": "/videos/aura-secret/74-B-Rool_Produk(Wining).mp4",
+    "seconds": 20
+  },
+  "aura-secret/au-82": {
+    "src": "/videos/aura-secret/82-ClipOwner.mp4",
+    "seconds": 24
+  },
+  "aura-secret/au-81": {
+    "src": "/videos/aura-secret/81-ClipOwner.mp4",
+    "seconds": 29
+  },
+  "aura-secret/au-83": {
+    "src": "/videos/aura-secret/83-ClipOwner.mp4",
+    "seconds": 32
+  },
+  "aura-secret/au-80": {
+    "src": "/videos/aura-secret/80-ClipOwner.mp4",
+    "seconds": 25
+  },
+  "aura-secret/au-79": {
+    "src": "/videos/aura-secret/79-ClipOwner.mp4",
+    "seconds": 21
+  },
+  "aura-secret/au-84": {
+    "src": "/videos/aura-secret/84-ClipOwner.mp4",
+    "seconds": 37
+  },
+  "aura-secret/au-90": {
+    "src": "/videos/aura-secret/90-ClipOwner.mp4",
+    "seconds": 36
+  },
+  "aura-secret/au-88": {
+    "src": "/videos/aura-secret/88-ClipOwner_PranaCandel.mp4",
+    "seconds": 52
+  },
+  "aura-secret/au-86": {
+    "src": "/videos/aura-secret/86-ClipOwner.mp4",
+    "seconds": 31
+  },
+  "aura-secret/au-89": {
+    "src": "/videos/aura-secret/89-ClipOwner.mp4",
+    "seconds": 73
+  },
+  "aura-secret/au-87": {
+    "src": "/videos/aura-secret/87-ClipOwner.mp4",
+    "seconds": 25
+  },
+  "aura-secret/au-85": {
+    "src": "/videos/aura-secret/85-ClipOwner.mp4",
+    "seconds": 31
+  },
+  "aura-secret/au-91": {
+    "src": "/videos/aura-secret/91-ClipOwner.mp4",
+    "seconds": 36
+  },
+  "aura-secret/au-95": {
+    "src": "/videos/aura-secret/95-ClipOwner.mp4",
+    "seconds": 28
+  },
+  "aura-secret/au-94": {
+    "src": "/videos/aura-secret/94-ClipOwner.mp4",
+    "seconds": 40
+  },
+  "aura-secret/au-96": {
+    "src": "/videos/aura-secret/96-ExodiaShowcase.mp4",
+    "seconds": 19
+  },
+  "aura-secret/au-93": {
+    "src": "/videos/aura-secret/93-ClipOwner.mp4",
+    "seconds": 26
+  },
+  "aura-secret/au-92": {
+    "src": "/videos/aura-secret/92-TalkingheadOwner.mp4",
+    "seconds": 46
+  },
+  "aura-secret/au-99": {
+    "src": "/videos/aura-secret/99.mp4",
+    "seconds": 24
+  },
+  "aura-secret/au-101": {
+    "src": "/videos/aura-secret/101-MatchCut.mp4",
+    "seconds": 20
+  },
+  "aura-secret/au-97": {
+    "src": "/videos/aura-secret/97-MoneyMagnetLaunch.mp4",
+    "seconds": 22
+  },
+  "aura-secret/au-98": {
+    "src": "/videos/aura-secret/98.mp4",
+    "seconds": 23
+  },
+  "aura-secret/au-100": {
+    "src": "/videos/aura-secret/100-MatchCut.mp4",
+    "seconds": 17
+  },
+  "aura-secret/au-102": {
+    "src": "/videos/aura-secret/102.mp4",
+    "seconds": 21
+  },
+  "aura-secret/au-107": {
+    "src": "/videos/aura-secret/107-GajianSaleDesember.mp4",
+    "seconds": 22
+  },
+  "aura-secret/au-105": {
+    "src": "/videos/aura-secret/105-Edukasi_DAVINCI.mp4",
+    "seconds": 38
+  },
+  "aura-secret/au-106": {
+    "src": "/videos/aura-secret/106-GajianSaleDesember.mp4",
+    "seconds": 23
+  },
+  "aura-secret/au-108": {
+    "src": "/videos/aura-secret/108-GajianSaleDesember.mp4",
+    "seconds": 30
+  },
+  "aura-secret/au-104": {
+    "src": "/videos/aura-secret/104-Edukasi_DAVINCI.mp4",
+    "seconds": 51
+  },
+  "aura-secret/au-103": {
+    "src": "/videos/aura-secret/103-Edukasi_DAVINCI.mp4",
+    "seconds": 73
+  },
+  "aura-secret/au-109": {
+    "src": "/videos/aura-secret/109.mp4",
+    "seconds": 20
+  },
+  "aura-secret/au-112": {
+    "src": "/videos/aura-secret/112.mp4",
+    "seconds": 15
+  },
+  "aura-secret/au-111": {
+    "src": "/videos/aura-secret/111.mp4",
+    "seconds": 23
+  },
+  "aura-secret/au-110": {
+    "src": "/videos/aura-secret/110.mp4",
+    "seconds": 20
+  },
+  "aura-secret/au-113": {
+    "src": "/videos/aura-secret/113.mp4",
+    "seconds": 40
+  },
+  "aura-secret/au-114": {
+    "src": "/videos/aura-secret/114.mp4",
+    "seconds": 24
+  },
+  "aura-secret/au-119": {
+    "src": "/videos/aura-secret/119-Guncang_10.10_Rara.mp4",
+    "seconds": 16
+  },
+  "aura-secret/au-116": {
+    "src": "/videos/aura-secret/116-DiskonAkhieBulan_Rara.mp4",
+    "seconds": 27
+  },
+  "aura-secret/au-118": {
+    "src": "/videos/aura-secret/118-DiskonAkhieBulan_Rara.mp4",
+    "seconds": 28
+  },
+  "aura-secret/au-117": {
+    "src": "/videos/aura-secret/117-DiskonAkhieBulan_Rara.mp4",
+    "seconds": 20
+  },
+  "aura-secret/au-115": {
+    "src": "/videos/aura-secret/115-DiskonAkhieBulan_Rara.mp4",
+    "seconds": 31
+  },
+  "aura-secret/au-120": {
+    "src": "/videos/aura-secret/120-Guncang_10.10_Rara.mp4",
+    "seconds": 20
+  },
+  "aura-secret/au-123": {
+    "src": "/videos/aura-secret/123-EDUKASI.mp4",
+    "seconds": 42
+  },
+  "aura-secret/au-124": {
+    "src": "/videos/aura-secret/124-EDUKASI.mp4",
+    "seconds": 44
+  },
+  "aura-secret/au-125": {
+    "src": "/videos/aura-secret/125-WeeklySale.mp4",
+    "seconds": 29
+  },
+  "aura-secret/au-121": {
+    "src": "/videos/aura-secret/121-Guncang_10.10_Rara.mp4",
+    "seconds": 37
+  },
+  "aura-secret/au-126": {
+    "src": "/videos/aura-secret/126-WeeklySale.mp4",
+    "seconds": 30
+  },
+  "aura-secret/au-122": {
+    "src": "/videos/aura-secret/122-EDUKASI.mp4",
+    "seconds": 38
+  },
+  "aura-secret/au-130": {
+    "src": "/videos/aura-secret/130-Promo_8.8.mp4",
+    "seconds": 30
+  },
+  "aura-secret/au-129": {
+    "src": "/videos/aura-secret/129-Promo_8.8.mp4",
+    "seconds": 34
+  },
+  "aura-secret/au-131": {
+    "src": "/videos/aura-secret/131-TalkingheadOwner.mp4",
+    "seconds": 41
+  },
+  "aura-secret/au-128": {
+    "src": "/videos/aura-secret/128-Promo_8.8.mp4",
+    "seconds": 31
+  },
+  "aura-secret/au-132": {
+    "src": "/videos/aura-secret/132-TalkingheadOwner.mp4",
+    "seconds": 38
+  },
+  "aura-secret/au-127": {
+    "src": "/videos/aura-secret/127-WeeklySale.mp4",
+    "seconds": 31
+  },
+  "aura-secret/au-133": {
+    "src": "/videos/aura-secret/133-TalkingheadOwner.mp4",
+    "seconds": 49
+  },
+  "aura-secret/au-136": {
+    "src": "/videos/aura-secret/136-PAYDAY_25-Juli-2025.mp4",
+    "seconds": 20
+  },
+  "aura-secret/au-135": {
+    "src": "/videos/aura-secret/135-TalkingheadOwner.mp4",
+    "seconds": 37
+  },
+  "aura-secret/au-137": {
+    "src": "/videos/aura-secret/137-PAYDAY_25-Juli-2025.mp4",
+    "seconds": 14
+  },
+  "aura-secret/au-138": {
+    "src": "/videos/aura-secret/138-PAYDAY_25-Juli-2025.mp4",
+    "seconds": 28
+  },
+  "aura-secret/au-134": {
+    "src": "/videos/aura-secret/134-TalkingheadOwner.mp4",
+    "seconds": 36
+  },
+  "aura-secret/au-139": {
+    "src": "/videos/aura-secret/139.mp4",
+    "seconds": 15
+  },
+  "logo-animasi/la-2": {
+    "src": "/videos/logo-animation/Billiards-Recreate.mp4",
+    "seconds": 4
+  },
+  "logo-animasi/la-1": {
+    "src": "/videos/logo-animation/After-Effect-Basic-Recreate.mp4",
+    "seconds": 6
+  },
+  "aura-secret/au-140": {
+    "src": "/videos/aura-secret/140-GajianSale.mp4",
+    "seconds": 24
+  },
+  "logo-animasi/la-3": {
+    "src": "/videos/logo-animation/Bouncy-Recreate.mp4",
+    "seconds": 7
+  },
+  "logo-animasi/la-4": {
+    "src": "/videos/logo-animation/Fathom-task-Online-Course.mp4",
+    "seconds": 5
+  },
+  "logo-animasi/la-5": {
+    "src": "/videos/logo-animation/Fruits-Recreate.mp4",
+    "seconds": 5
+  },
+  "logo-animasi/la-8": {
+    "src": "/videos/logo-animation/Java-Televisi-1st-Projcet.mp4",
+    "seconds": 5
+  },
+  "logo-animasi/la-10": {
+    "src": "/videos/logo-animation/PetCould-Recreate.mp4",
+    "seconds": 5
+  },
+  "logo-animasi/la-7": {
+    "src": "/videos/logo-animation/Ithone-Random-Logo.mp4",
+    "seconds": 5
+  },
+  "logo-animasi/la-6": {
+    "src": "/videos/logo-animation/Game-on-2rd-projcet.mp4",
+    "seconds": 4
+  },
+  "logo-animasi/la-9": {
+    "src": "/videos/logo-animation/Opening-YouTube-task-Online-Course.mp4",
+    "seconds": 11
+  },
+  "logo-animasi/la-14": {
+    "src": "/videos/logo-animation/art-board.mp4",
+    "seconds": 3
+  },
+  "logo-animasi/la-11": {
+    "src": "/videos/logo-animation/Proyek-Baru.mp4",
+    "seconds": 4
+  },
+  "logo-animasi/la-13": {
+    "src": "/videos/logo-animation/Yone-Recreate.mp4",
+    "seconds": 5
+  },
+  "logo-animasi/la-15": {
+    "src": "/videos/logo-animation/logo-Aura-Secret.mp4",
+    "seconds": 3
+  },
+  "logo-animasi/la-16": {
+    "src": "/videos/logo-animation/logo-Lizier.mp4",
+    "seconds": 6
+  },
+  "logo-animasi/la-12": {
+    "src": "/videos/logo-animation/Random-Logo.mp4",
+    "seconds": 6
+  },
+  "motion-graphic/mg-2": {
+    "src": "/videos/motion-graphics/Fake-3D-home.mp4",
+    "seconds": 2
+  },
+  "motion-graphic/mg-1": {
+    "src": "/videos/motion-graphics/Fake-3D-camera.mp4",
+    "seconds": 5
+  },
+  "motion-graphic/mg-3": {
+    "src": "/videos/motion-graphics/Fake-3D-plane.mp4",
+    "seconds": 14
+  },
+  "logo-animasi/la-18": {
+    "src": "/videos/logo-animation/logo-Reveals-Athena-tadk-Online-Course.mp4",
+    "seconds": 15
+  },
+  "logo-animasi/la-19": {
+    "src": "/videos/logo-animation/logo-Reveals-tadk-Online-Course.mp4",
+    "seconds": 5
+  },
+  "logo-animasi/la-17": {
+    "src": "/videos/logo-animation/logo-Reveals-2-tadk-Online-Course.mp4",
+    "seconds": 4
+  },
+  "motion-graphic/mg-7": {
+    "src": "/videos/motion-graphics/cha-animation.mp4",
+    "seconds": 3
+  },
+  "motion-graphic/mg-8": {
+    "src": "/videos/motion-graphics/explore-character.mp4",
+    "seconds": 3
+  },
+  "motion-graphic/mg-5": {
+    "src": "/videos/motion-graphics/Proyek-Baru-52.mp4",
+    "seconds": 4
+  },
+  "motion-graphic/mg-6": {
+    "src": "/videos/motion-graphics/Proyek-Baru.mp4",
+    "seconds": 4
+  },
+  "motion-graphic/mg-4": {
+    "src": "/videos/motion-graphics/Motion-graphics-Morphing-Object-Recreate.mp4",
+    "seconds": 32
+  },
+  "motion-graphic/mg-9": {
+    "src": "/videos/motion-graphics/looping-Animation-task-Online-Course.mp4",
+    "seconds": 6
+  },
+  "motion-graphic/mg-14": {
+    "src": "/videos/motion-graphics/style-frame.mp4",
+    "seconds": 6
+  },
+  "motion-graphic/mg-13": {
+    "src": "/videos/motion-graphics/style-frame-1789121841151.mp4",
+    "seconds": 6
+  },
+  "motion-graphic/mg-12": {
+    "src": "/videos/motion-graphics/qr-code.mp4",
+    "seconds": 7
+  },
+  "motion-graphic/mg-10": {
+    "src": "/videos/motion-graphics/looping-Animation-task-Online-course-1789121841397.mp4",
+    "seconds": 15
+  },
+  "motion-graphic/mg-15": {
+    "src": "/videos/motion-graphics/video5.mp4",
+    "seconds": 12
+  },
+  "motion-graphic/mg-11": {
+    "src": "/videos/motion-graphics/mass-ball.mp4",
+    "seconds": 3
+  },
+  "motion-graphic/me-4": {
+    "src": "/videos/motion-explainer/chess-match-cut.mp4",
+    "seconds": 6
+  },
+  "motion-graphic/me-3": {
+    "src": "/videos/motion-explainer/Proyek-Baru-97.mp4",
+    "seconds": 7
+  },
+  "motion-graphic/me-2": {
+    "src": "/videos/motion-explainer/Proyek-Baru-58.mp4",
+    "seconds": 6
+  },
+  "motion-graphic/me-5": {
+    "src": "/videos/motion-explainer/macth-cut-horizontal.mp4",
+    "seconds": 6
+  },
+  "motion-graphic/me-1": {
+    "src": "/videos/motion-explainer/Mosaic-Main-Comp.mp4",
+    "seconds": 4
+  },
+  "motion-graphic/mg-16": {
+    "src": "/videos/motion-graphics/welcome-to-AE.mp4",
+    "seconds": 5
+  },
+  "motion-graphic/me-6": {
+    "src": "/videos/motion-explainer/match-cut-potraint.mp4",
+    "seconds": 6
+  },
+  "motion-graphic/me-9": {
+    "src": "/videos/motion-explainer/recreate-typograpy-advance.mp4",
+    "seconds": 3
+  },
+  "motion-graphic/me-8": {
+    "src": "/videos/motion-explainer/motion-explainer.mp4",
+    "seconds": 18
+  },
+  "motion-graphic/me-10": {
+    "src": "/videos/motion-explainer/time-space.mp4",
+    "seconds": 3
+  },
+  "motion-graphic/me-7": {
+    "src": "/videos/motion-explainer/membership-swan.mp4",
+    "seconds": 28
+  }
+}

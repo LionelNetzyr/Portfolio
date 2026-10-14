@@ -1,0 +1,7 @@
+# nsrl.web.id — Nasrul Maulana, Video Editor & Motion Designer
+# All content is public and intended for search indexing.
+User-agent: *
+Allow: /
+
+Sitemap: https://nsrl.web.id/sitemap.xml
+Sitemap: https://nsrl.web.id/video-sitemap.xml

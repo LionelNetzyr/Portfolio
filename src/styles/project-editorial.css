@@ -1,0 +1,615 @@
+/* Editorial project layout (opt-in via project.layout === "editorial").
+ *
+ * Geometry comes from 7 Alight Motion canvases
+ * (alight_motion_xml_20261008_092153/): 390x844, 430x932, 768x1024,
+ * 1200x800, 1440x900, 1920x1080. Every % below is measured off those files;
+ * 1 canvas px == 1% / W (or / H). Keputusan geometri hero:
+ * foto nempel kiri (80% mobile/tablet, 84% desktop) dan SELALU menimpa
+ * dark card yang snap di kanan — overlapping di semua breakpoint, bukan
+ * split simetris. Card: 85.9 / 83.1 / 88 / 94 / 94 / 94%. Teks hero sits
+ * ON TOP of the foto, navbar untouched.
+ *
+ * Layer order (identical in all 7 files): frame > card (z1) > foto (z2) >
+ * teks (z3+). Text sizes and the site navbar come from the site; everything
+ * else is canvas geometry. Only /work/aura-secret uses this (guarded by
+ * project.layout === 'editorial' && !projectCategory). */
+
+.pe {
+  --pe-dark: var(--black);
+  --pe-title: clamp(2.3rem, 2.6vw, 3.6rem);
+  /* Tinggi hero per band. Satu sumber supaya tinggi hero konsisten di
+     semua perangkat — bukan jitter karena hero = min(svh, vw). */
+  --pe-hero-h: min(74.6svh, 161.5vw);
+  /* Seberapa jauh dark card memanjang keluar dari bawah hero (0 = tidak). */
+  --pe-card-out: 0;
+  /* Cancel .page-view side padding so the sections run the full viewport and
+     their plates can dock flush to the left / right edge at any width. */
+  margin: 0 -5vw;
+}
+
+.pe-hero,
+.pe-intro,
+.pe-reels {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* ---------- hero ----------
+   Kanvas acuan per band (mobile 390x844 / 430x932, tablet 768x1024,
+   small-desktop 1200x800, desktop 1440x900, FHD 1920x1080). Tinggi hero =
+   bawah card (svh). Semua % di bawah diukur dari kanvas masing-masing:
+   foto 80% nempel kiri (user), card snap kanan, teks di atas foto. */
+
+.pe-hero {
+  position: relative;
+  /* Tinggi dari --pe-hero-h (var per band di .pe). */
+  height: var(--pe-hero-h);
+  /* overflow visible supaya dark card (z1) boleh memanjang keluar dari bawah
+     hero di tablet & desktop; .pe-hero-media tetap punya overflow:hidden
+     sendiri, jadi foto tetap ter-crop di dalam wadahnya. */
+  overflow: visible;
+  /* Mengisolasi blending group: mix-blend-mode di .pe-hero-copy hanya
+     bercampur dengan isi hero (card + foto + overlay), bukan dengan konten
+     halaman di belakang hero. */
+  isolation: isolate;
+  background: var(--paper);
+  padding: 0;
+}
+
+/* Dark plate, snap kanan, di belakang foto (z1). Lebar per band. */
+.pe-hero-card {
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 85.9%;
+  height: 100%;
+  background: var(--pe-dark);
+  border-radius: var(--r-sm);
+  z-index: 1;
+}
+
+/* Foto 80% (user: konsisten semua breakpoint), nempel kiri, di atas card.
+   Radius pojok mengikuti dark card supaya keduanya satu bahasa visual. */
+.pe-hero-media {
+  box-sizing: border-box;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80%;
+  height: 85.8%;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  background: linear-gradient(160deg, var(--grey), var(--line) 60%, var(--grey));
+}
+
+.pe-hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Foto produk 1438x2560 (portrait 9:16) di slot landscape: cover memotong
+     sisi. Fokus ke atas-subjek supaya botol/cap tidak terpotong berat. */
+  object-position: 50% 25%;
+  display: block;
+}
+
+/* Overlay hitam 15% di atas foto: meredupkan foto sedikit supaya teks hero
+   (kicker/title/desc) lebih konstan di atasnya. Pseudo-element supaya tidak
+   menyentuh warna lain, dan tidak menambah elemen DOM. */
+.pe-hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 13, 13, 0.15);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Mobile + tablet (<=1024px) saja yang di-zoom ke subjek produk.
+   Desktop (>=1025px) reset eksplisit ke transform: none. */
+@media (max-width: 1024px) {
+  .pe-hero-media img {
+    transform: scale(1.30);
+    transform-origin: 50% 30%;
+  }
+}
+
+.pe-hero-media-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--circ);
+  font-size: clamp(1rem, 0.9vw, 1.2rem);
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Teks hero di atas foto (z3). Satu wrapper absolute + isi flow, supaya jarak
+   antar baris natural mengikuti tinggi teks render (box placeholder kanvas
+   jauh lebih tinggi dari teks, jadi absolute per baris bikin gap ngaco di
+   iPad). Ukuran font ikut home (tidak diubah). */
+.pe-hero-copy {
+  position: absolute;
+  z-index: 3;
+  left: 7.1%;
+  top: 21%;
+  width: 70.8%;
+  text-align: left;
+  /* Screen blend: teks terang (putih/pink) bercampur dengan foto + card
+     gelap di belakangnya → bagian teks yang jatuh di area gelap foto tetap
+     kontras, yang jatuh di area terang ikut menyatu. Efeknya teks terasa
+     "menyala" dan tidak Plat di atas foto. */
+  mix-blend-mode: screen;
+}
+
+.pe-hero-kicker {
+  color: var(--pink);
+  font-size: clamp(1rem, 0.9vw, 1.2rem);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.pe-hero-title {
+  font-weight: 100;
+  /* Same type scale as the home hero headline so the two heroes read alike. */
+  font-size: clamp(2.3rem, 2.6vw, 3.6rem);
+  letter-spacing: -0.1px;
+  line-height: 1.2;
+  color: #fff;
+  margin: 1.7vw 0 0;
+  text-transform: uppercase;   /* name brand: Kapital wajib (dari label kanvas) */
+}
+
+.pe-hero-desc {
+  margin: 2.4rem 0 0;
+}
+
+.pe-hero-desc .psc-intro {
+  margin: 0;
+  font-family: var(--everett);
+  font-weight: 300;
+  /* Skala sama dengan .hero-title di home hero ("Delivering Real Impact…")
+     supaya kedua hero terbaca sebesar typeface yang sama di semua viewport. */
+  font-size: clamp(23px, 2.6vw, 36px);
+  line-height: 1.35;
+  letter-spacing: -0.1px;
+  color: var(--w-a80);
+  text-align: left;
+}
+
+/* Band 480-767 (mobile-big): kanvas 430x932. */
+@media (min-width: 480px) {
+  .pe { --pe-hero-h: min(75.1svh, 162.8vw); }
+  .pe-hero-card { width: 83.1%; }
+  .pe-hero-media { height: 84.3%; }
+  .pe-hero-copy { left: 9.7%; top: 20.4%; width: 69.3%; }
+  .pe-hero-title { margin-top: 2vw; }
+}
+
+/* Band 768-1024: kanvas portrait 768x1024 (landscape 1024x768 dikecualikan). */
+@media (min-width: 768px) {
+  /* Hero + card (18% di bawahnya) harus tetap di bawah lipatan layar:
+     77.9svh × 1.18 = 91.9% svh. Nilai 85.9svh yg lama jadi 101.4% di
+     tablet landscape (960x600 / 1024x768) → card hitam keluar sampai bawah
+     layar dan menutupi konten di bawahnya. */
+  .pe { --pe-hero-h: min(77.9svh, 103.9vw); --pe-card-out: 0.18; }
+  /* Card di belakang foto dengan overlapping (bukan split simetris):
+     foto nempel kiri 80%, card snap kanan 88% → foto menimpa card. */
+  .pe-hero-card { width: 88%; height: calc(100% + var(--pe-card-out) * 100%); }
+  .pe-hero-media { height: 90.6%; }
+  /* Foto (bukan wadahnya) dibesarin di tablet agar produk lebih prominent.
+     object-position Y 50% = jendela crop di tengah gambar, dan pada
+     object-fit cover nilai Y besar = subjek duduk lebih tinggi di frame
+     (nilai kecil menurunkannya). transform-origin 25% menjaga bagian atas
+     produk tetap masuk frame meski di-zoom 1.45. */
+  .pe-hero-media img {
+    transform: scale(1.45);
+    transform-origin: 50% 25%;
+    object-position: 50% 50%;
+  }
+  .pe-hero-copy { left: 7.2%; top: 18.6%; width: 58.6%; }
+  .pe-hero-title { margin-top: 0.3vw; }
+}
+
+/* Band 1025-1280: kanvas 1200x800. */
+@media (min-width: 1025px) {
+  /* svh cap 78% ⇒ hero + card 18% = 92% svh, selalu di bawah lipatan layar.
+     Nilai 91.8svh yg lama jadi 108% di laptop 1280x720 / 1366x768. */
+  .pe { --pe-hero-h: min(78svh, 55.9vw); --pe-card-out: 0.18; }
+  /* Card di belakang foto dengan overlapping, snap kanan 94%, memanjang 18%
+     keluar dari bawah hero. */
+  .pe-hero-card { width: 94%; height: calc(100% + var(--pe-card-out) * 100%); }
+  .pe-hero-media { width: 84%; height: 93%; }
+  /* Desktop: tanpa scale/zoom (hanya geser crop window). Reset eksplisit
+     supaya rule mobile/tablet tidak pernah ikut ke >=1025px. */
+  .pe-hero-media img { transform: none; object-position: 50% 40%; }
+  .pe-hero-copy { left: 7.5%; top: 21%; width: 66.1%; }
+  .pe-hero-title { margin-top: 0.4vw; }
+}
+
+/* Band 1281-1599: kanvas 1440x900. */
+@media (min-width: 1281px) {
+  .pe { --pe-hero-h: min(78svh, 50.7vw); --pe-card-out: 0.18; }
+  .pe-hero-card { width: 94%; height: calc(100% + var(--pe-card-out) * 100%); }
+  .pe-hero-media { width: 84%; height: 93%; }
+  .pe-hero-media img { transform: none; object-position: 50% 40%; }
+  .pe-hero-copy { left: 6.2%; top: 21%; width: 43.7%; }
+  .pe-hero-title { margin-top: 0.4vw; }
+}
+
+/* Band >=1600: kanvas 1920x1080. */
+@media (min-width: 1600px) {
+  .pe { --pe-hero-h: min(78svh, 44.8vw); --pe-card-out: 0.18; }
+  .pe-hero-card { width: 94%; height: calc(100% + var(--pe-card-out) * 100%); }
+  .pe-hero-media { width: 84%; height: 93%; }
+  .pe-hero-media img { transform: none; object-position: 50% 40%; }
+  .pe-hero-copy { left: 8.5%; top: 21%; width: 38%; }
+  .pe-hero-title { margin-top: 0.5vw; }
+}
+
+
+/* ---------- kontribusi ----------
+   Blok "Kontribusi" (kicker + prosa statement) di bawah hero. Pola mengikuti
+   module home ".psc": kicker kecil (Outfit uppercase) → prosa besar (Everett).
+   Geometri horizontal per band diukur dari kanvas Alight Motion ("keterangan
+   kontribusi"); vertikal: seluruh blok diletakkan DI BAWAH card yang memanjang
+   keluar dari hero (--pe-card-out = 0.18 → 18% --pe-hero-h di tablet/desktop)
+   plus jarak napas positif, supaya copy tidak pernah menabrak tepi card. */
+
+.pe-intro {
+  position: relative;
+  z-index: 4;
+  margin-top: calc(var(--pe-card-out) * var(--pe-hero-h) + 5svh);
+  /* Jarak bawah supaya prosa tidak menempel ke garis (border-top) section reels. */
+  padding-bottom: clamp(3.5rem, 9svh, 7rem);
+}
+
+.pe-intro-kicker {
+  font-family: var(--circ);
+  /* Skala h6 home: clamp(1rem,.83vw,1.3rem)/1.4 w400 ls2px uppercase. */
+  font-size: clamp(1rem, 0.83vw, 1.3rem);
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin: 0 0 0 6.7%;
+  width: 70.6%;
+}
+
+.pe-intro-copy {
+  font-family: var(--everett);
+  font-weight: 300;
+  /* Prosa statement home (.psc-intro / .pd-intro): clamp(1.5rem,1.5vw,1.9rem). */
+  font-size: clamp(1.5rem, 1.5vw, 1.9rem);
+  line-height: 1.65;
+  letter-spacing: -0.1px;
+  color: var(--ink);
+  margin: clamp(1rem, 1.8svh, 1.8rem) 0 0 6.7%;
+  width: 70.6%;
+  max-width: 56ch;
+}
+
+/* Band 480-767: kanvas 430x932. */
+@media (min-width: 480px) {
+  .pe-intro { margin-top: calc(var(--pe-card-out) * var(--pe-hero-h) + 3svh); }
+  .pe-intro-kicker { margin-left: 9.2%; width: 69.1%; }
+  .pe-intro-copy { margin-left: 9.2%; width: 69.1%; }
+}
+
+/* Band 768-1024: kanvas portrait 768x1024. */
+@media (min-width: 768px) {
+  .pe-intro { margin-top: calc(var(--pe-card-out) * var(--pe-hero-h) + 2svh); }
+  .pe-intro-kicker { margin-left: 20.7%; width: 58.6%; }
+  .pe-intro-copy { margin-left: 20.7%; width: 58.6%; margin-top: clamp(1rem, 1.95svh, 1.6rem); }
+}
+
+/* Band 1025-1280: kanvas 1200x800. */
+@media (min-width: 1025px) {
+  .pe-intro { margin-top: calc(var(--pe-card-out) * var(--pe-hero-h) + 3svh); }
+  .pe-intro-kicker { margin-left: 7.5%; width: 37.5%; }
+  .pe-intro-copy { margin-left: 7.5%; width: 58%; margin-top: clamp(1.4rem, 3.2svh, 2.6rem); }
+}
+
+/* Band 1281-1599 (kanvas 1440x900). */
+@media (min-width: 1281px) {
+  .pe-intro-kicker { margin-left: 6.2%; width: 31.3%; }
+  .pe-intro-copy { margin-left: 6.2%; width: 58.1%; margin-top: clamp(1.6rem, 4svh, 3rem); }
+}
+
+/* Band >=1600: kanvas 1920x1080. */
+@media (min-width: 1600px) {
+  .pe-intro { margin-top: calc(var(--pe-card-out) * var(--pe-hero-h) + 3svh); }
+  .pe-intro-kicker { margin-left: 8.5%; width: 27.2%; }
+  .pe-intro-copy { margin-left: 8.5%; width: 50.6%; margin-top: clamp(1.4rem, 2.4svh, 2.4rem); }
+}
+
+
+/* ---------- top performing reels ----------
+   One vertical row per top work: 9:16 video + full narrative copy.
+   Mobile stacks (video above copy); desktop pairs them side by side and
+   alternates the media side on every other row.
+   
+   Wrap per device band (dari kanvas Alight): ≤479=390, 480-767=430, 
+   768-1024=768, 1025-1280=1200, 1281-1599=1440, ≥1600=1920. */
+
+.pe-reels {
+  border-top: 1px solid var(--line);
+  position: relative;
+  padding: clamp(4rem, 9vw, 6.5rem) 6.7% clamp(3rem, 7vw, 5rem);
+}
+
+.pe-reels::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: var(--pink);
+}
+
+.pe-reels-head {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.pe-reels-kicker {
+  font-family: var(--circ);
+  /* Skala h6 home: clamp(1rem,.83vw,1.3rem)/1.4 w400 ls2px uppercase. */
+  font-size: clamp(1rem, 0.83vw, 1.3rem);
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin: 0 0 0.75rem;
+}
+
+.pe-reels-title {
+  font-family: var(--everett);
+  /* Skala h3 home. */
+  font-size: clamp(1.8rem, 1.8vw, 2.8rem);
+  font-weight: 100;
+  line-height: 1.5;
+  letter-spacing: -0.1px;
+  color: var(--ink);
+  margin: 0;
+}
+
+.pe-reels-sub {
+  font-family: var(--everett);
+  font-weight: 300;
+  font-size: clamp(1.2rem, 1.2vw, 1.5rem);
+  line-height: 1.6;
+  letter-spacing: -0.1px;
+  color: var(--muted);
+  max-width: 52ch;
+  margin: 0.75rem auto 0;
+}
+
+.pe-reels-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 5rem);
+}
+
+/* One reel row — stacked on mobile. */
+.pe-reel {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: flex-start;
+}
+
+/* Band ≤479 (kanvas 390): media 70.6% viewport, di-center (proporsional
+   portrait lebih sempit dari kolom teks). */
+.pe-reel-media {
+  width: 100%;
+  max-width: min(70.6vw, 320px);
+  margin: 0 auto;
+}
+
+.pe-reel-media .scp {
+  margin: 0;
+  display: block;    /* neutralise the base .scp grid — bare player only */
+}
+
+.pe-reel-media .scp-stage {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  /* Batalkan max-height bawaan .scp-stage (80vh) yang menimpa aspect-ratio
+     di tablet landscape, supaya video selalu tepat 9:16. */
+  max-height: none;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.pe-reel-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+}
+
+.pe-reel-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pe-reel-chip {
+  font-family: var(--circ);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.pe-reel-views {
+  font-family: var(--circ);
+  font-size: clamp(1.1rem, 1vw, 1.35rem);
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: var(--pink);
+}
+
+.pe-reel-name {
+  font-family: var(--everett);
+  font-size: clamp(2rem, 2vw, 2.6rem);
+  font-weight: 100;
+  line-height: 1.3;
+  letter-spacing: -0.1px;
+  color: var(--ink);
+  margin: 0.25rem 0 0.75rem;
+  max-width: 34ch;
+}
+
+.pe-reel-row {
+  margin: 0;
+  font-family: var(--everett);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 1.35vw, 1.7rem);
+  line-height: 1.6;
+  letter-spacing: -0.1px;
+  color: var(--ink);
+  max-width: 56ch;
+}
+
+.pe-reel-label {
+  display: block;
+  font-family: var(--circ);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+
+.pe-reel-cta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.pe-reel-num {
+  font-family: var(--everett);
+  font-size: clamp(1.6rem, 1.6vw, 2.2rem);
+  font-weight: 100;
+  color: var(--pink);
+  line-height: 1;
+}
+
+/* Band 480-767 (kanvas 430x932): media 69.1% viewport. */
+@media (min-width: 480px) {
+  .pe-reels { padding-left: 9.2%; padding-right: 9.2%; }
+  .pe-reel-media { max-width: min(69.1vw, 360px); }
+}
+
+/* Band 768-1024 (kanvas 768x1024): mulai side-by-side (video ↔ teks) supaya
+   lebar iPad terpakai penuh. Media dibatasi tinggi (56vh) agar rasio 9:16
+   tetap; copy mengambil sisa ruang. */
+@media (min-width: 768px) {
+  .pe-reels { padding-left: 8%; padding-right: 8%; }
+
+  .pe-reel {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .pe-reel:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+
+  .pe-reel-media {
+    flex: 0 0 auto;
+    width: min(40%, calc(min(56vh, 520px) * 9 / 16));
+    max-width: none;
+    margin: 0;
+  }
+
+  .pe-reel-media .scp-stage {
+    height: auto;   /* aspect-ratio (9:16) yang menentukan tinggi */
+  }
+
+  .pe-reel-copy {
+    flex: 1;
+    min-width: 0;
+    max-width: 62ch;
+  }
+}
+
+/* Desktop: two columns, media alternates side each row.
+   Media pakai lebar berbasis tinggi (58vh) supaya aspect-ratio 9:16 TIDAK
+   ditimpa oleh height tetap — video tetap tidak terdistorsi. */
+@media (min-width: 1025px) {
+  .pe-reels {
+    padding-left: 7.5%;
+    padding-right: 7.5%;
+  }
+
+  .pe-reel {
+    gap: clamp(3rem, 5vw, 5rem);
+  }
+
+  .pe-reel-media {
+    width: min(34%, calc(min(58vh, 540px) * 9 / 16));
+  }
+}
+
+/* Band 1281-1599 (kanvas 1440x900). */
+@media (min-width: 1281px) {
+  .pe-reels { padding-left: 6.2%; padding-right: 6.2%; }
+}
+
+/* Band ≥1600 (kanvas 1920x1080). */
+@media (min-width: 1600px) {
+  .pe-reels { padding-left: 8.5%; padding-right: 8.5%; }
+}
+
+
+/* ---------- CTA kontak (ikut wrap per device, sejajar section reels) ----------
+   .page-cta dirender di luar .pe oleh ProjectContent, jadi cancel dulu padding
+   .page-view (-5vw) lalu pasang padding per band yang sama dengan .pe-reels. */
+
+.page-view:has(.pe) .page-cta {
+  margin-left: -5vw;
+  margin-right: -5vw;
+  padding-left: 6.7%;
+  padding-right: 6.7%;
+}
+
+@media (min-width: 480px) {
+  .page-view:has(.pe) .page-cta { padding-left: 9.2%; padding-right: 9.2%; }
+}
+
+@media (min-width: 768px) {
+  .page-view:has(.pe) .page-cta { padding-left: 8%; padding-right: 8%; }
+}
+
+@media (min-width: 1025px) {
+  .page-view:has(.pe) .page-cta { padding-left: 7.5%; padding-right: 7.5%; }
+}
+
+@media (min-width: 1281px) {
+  .page-view:has(.pe) .page-cta { padding-left: 6.2%; padding-right: 6.2%; }
+}
+
+@media (min-width: 1600px) {
+  .page-view:has(.pe) .page-cta { padding-left: 8.5%; padding-right: 8.5%; }
+}

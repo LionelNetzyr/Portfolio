@@ -1,0 +1,30 @@
+{
+  "name": "portofolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "prebuild": "node tools/generate_sitemaps.mjs",
+    "postbuild": "node tools/prerender.mjs",
+    "prerender": "node tools/prerender.mjs",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "seo": "node tools/generate_sitemaps.mjs",
+    "seo:check": "node tools/verify-seo.mjs --dist",
+    "thumbs": "node tools/thumbnails.mjs",
+    "durations": "node tools/video-durations.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^4.4.1",
+    "esbuild": "^0.25.12",
+    "typescript": "^5",
+    "vite": "^6.3.5"
+  }
+}

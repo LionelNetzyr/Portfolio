@@ -1,0 +1,67 @@
+/* ============================================================
+   DESIGN TOKENS & UTILITIES
+   Di-import PALING AWAL di index.css.
+   ============================================================ */
+
+:root {
+  /* ---- Radius scale ---- */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+  --r-full: 50%;
+
+  /* ---- White-on-dark opacity (hsla) ---- */
+  --w-a05: hsla(0, 0%, 100%, 0.05);
+  --w-a10: hsla(0, 0%, 100%, 0.1);
+  --w-a16: hsla(0, 0%, 100%, 0.16);
+  --w-a30: hsla(0, 0%, 100%, 0.3);
+  --w-a35: hsla(0, 0%, 100%, 0.35);
+  --w-a40: hsla(0, 0%, 100%, 0.4);
+  --w-a50: hsla(0, 0%, 100%, 0.5);
+  --w-a60: hsla(0, 0%, 100%, 0.6);
+  --w-a70: hsla(0, 0%, 100%, 0.7);
+  --w-a72: hsla(0, 0%, 100%, 0.72);
+  --w-a80: hsla(0, 0%, 100%, 0.8);
+  --w-a90: hsla(0, 0%, 100%, 0.9);
+
+  /* ---- Fluid type / spacing (repeated values) ---- */
+  --sp-cta: clamp(3rem, 8vw, 6rem);
+
+  /* ---- Local tokens (moved from portfolio.css) ---- */
+  --paper: #fff;
+  --red: #d86041;
+}
+
+/* ---- Utility Classes ---- */
+.img-fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.img-abs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wl-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.wl-pair-input {
+  flex: 1;
+  min-width: 40%;
+}
+
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem 1rem;
+}

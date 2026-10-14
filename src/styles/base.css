@@ -1,0 +1,319 @@
+/* Breakpoint scale (max-width): 479 mobile / 767 mobile-big / 1024 tablet / 1280 small-desktop · min-width 1600 large-desktop */
+@font-face {
+  font-family: "TWK Everett";
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+  src: url("/fonts/TWKEverett-Ultralight.woff2") format("woff2");
+}
+@font-face {
+  font-family: "TWK Everett";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/TWKEverett-Light-web.woff2") format("woff2");
+}
+@font-face {
+  font-family: "TWK Everett";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/TWKEverett-Regular-web.woff2") format("woff2");
+}
+@font-face {
+  font-family: "TWK Everett";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/TWKEverett-Bold-web.woff2") format("woff2");
+}
+:root {
+  --white: #fff;
+  --black: #0d0d0d;
+  --black2: #0e0e0e;
+  --grey: #f8f8f8;
+  --ink: #272727;
+  --muted: #6b6b6b;
+  --muted-dark: #7c7c7c;
+  --line: #e4e4e4;
+  --pink: #feb9c3;
+  --pink2: #fd98a6;
+  --grot: "TWK Everett", sans-serif;
+  --circ: "Outfit", sans-serif;
+  --everett: "TWK Everett", sans-serif;
+  --outCubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --inOutCubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --inOutCirc: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+/* --muted is tuned for light surfaces (#6b6b6b = 5.33:1 on #fff, WCAG AA).
+   These blocks sit on --black/--black2, where --muted-dark applies instead
+   (#7c7c7c = 4.65:1 on #0d0d0d). */
+.element-footer,
+.is-work__project--hero,
+.cap-block,
+.pl-row {
+  --muted: var(--muted-dark);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--grot);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 1.5vw, 1.6rem);
+  line-height: 1.4;
+  overflow-x: hidden;
+}
+body.menu-open,
+body.page-locked {
+  overflow: hidden;
+}
+body.menu-open,
+body.page-locked {
+  height: 100vh;
+  height: 100dvh;
+}
+::selection {
+  background: var(--pink);
+  color: var(--black);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+h1 {
+  font-size: clamp(2.3rem, 2.6vw, 3.6rem);
+  font-weight: 100;
+  letter-spacing: -0.1px;
+  line-height: 1.2;
+}
+h2 {
+  font-size: clamp(1.8rem, 2.3vw, 3.6rem);
+  font-weight: 100;
+  letter-spacing: -0.1px;
+  line-height: 1.3;
+}
+h3 {
+  font-size: clamp(1.8rem, 1.8vw, 2.8rem);
+  font-weight: 100;
+  letter-spacing: -0.1px;
+  line-height: 1.5;
+}
+h4 {
+  font-size: clamp(1.5rem, 1.17vw, 1.8rem);
+  font-weight: 500;
+  letter-spacing: -0.1px;
+  line-height: 1.6;
+}
+h5 {
+  font-size: clamp(1.8rem, 1.64vw, 2.3rem);
+  font-weight: 100;
+  letter-spacing: -0.1px;
+  line-height: 1.6;
+}
+h6 {
+  font-family: var(--circ);
+  font-size: clamp(1rem, 0.83vw, 1.3rem);
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.section {
+  position: relative;
+}
+section[id] {
+  scroll-margin-top: 96px;
+}
+.container {
+  padding-left: 5vw;
+  padding-right: 5vw;
+  position: relative;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* ============ BUTTONS ============ */
+.button-background {
+  display: inline-block;
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  color: var(--black);
+  font-family: var(--grot);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 1.12vw, 1.5rem);
+  padding: 10px 26px 11px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  transition: color 0.6s var(--inOutCirc);
+}
+.button-background:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--black);
+  border-radius: var(--r-sm);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--inOutCirc);
+}
+.button-background .button-text {
+  position: relative;
+  display: block;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .button-background:hover {
+    color: #fff;
+  }
+  .button-background:hover:before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+.button-background.pink {
+  background: var(--black);
+  border: none;
+  color: #fff;
+}
+.button-background.pink:before {
+  background: var(--pink);
+}
+@media (hover: hover) {
+  .button-background.pink:hover {
+    color: var(--black);
+  }
+}
+.button-background.transparent {
+  background: transparent;
+}
+.button-background.on-dark {
+  background: transparent;
+  border: 1px solid var(--w-a35);
+  color: #fff;
+}
+.button-background.on-dark:before {
+  border: 1px solid hsla(0, 0%, 89%, 0.4);
+}
+
+/* ============ ARROWLINK + FOLDOUT ============ */
+.arrowlink {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 400;
+  transition:
+    opacity 0.4s var(--outCubic),
+    transform 0.4s var(--outCubic);
+}
+.arrowlink:hover {
+  opacity: 0.6;
+  transform: translateY(-5px);
+}
+.is-link-underline {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 4px 0;
+}
+.is-link-underline.ondark {
+  color: #fff;
+  border-bottom-color: var(--w-a35);
+}
+.icn-right {
+  width: 0;
+  height: 0;
+  border-left: 5px solid var(--ink);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  margin-left: 6px;
+  flex: 0 0 auto;
+  transition: transform 0.4s var(--outCubic);
+}
+.arrowlink:hover .icn-right {
+  transform: translateX(5px);
+}
+.icn-right.white {
+  border-left-color: #fff;
+}
+.element-general__foldout {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+.fold-outmore {
+  font-weight: 400;
+  overflow: hidden;
+  width: 0;
+  white-space: nowrap;
+  transition: width 0.4s var(--outCubic);
+}
+.fold-outmore.grey {
+  color: var(--w-a60);
+}
+.element-general__foldout.foldout-thumb {
+  color: #fff;
+  justify-content: flex-start;
+}
+.element-general__foldout .icn-right {
+  margin-left: 0;
+  margin-top: 2px;
+}
+@media (max-width: 1024px) {
+  .element-general__foldout.foldout-thumb {
+    margin-top: 0;
+  }
+  .element-general__foldout .icn-right {
+    border-left-width: 4px;
+    border-top-width: 3px;
+    border-bottom-width: 3px;
+  }
+  .fold-outmore {
+    font-size: 17px;
+  }
+}
+@media (max-width: 479px) {
+  .fold-outmore {
+    font-size: 16px;
+  }
+}
+.divider-vertical {
+  background: var(--line);
+  height: 75px;
+  margin: 0 auto;
+  width: 1px;
+}
+
+/* ============ SCROLL REVEAL ============ */
+.rfade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.8s var(--outCubic),
+    transform 0.8s var(--outCubic);
+}
+.rfade.in {
+  opacity: 1;
+  transform: none;
+}
